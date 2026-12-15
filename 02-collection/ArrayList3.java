@@ -66,4 +66,55 @@ public class ArrayList3<T> {
     	
     	return previousValue;
     }
+    
+    public int indexOf(T value) {
+    	
+    	for(int i = 0; i<size; i++) {
+    		
+    		if(this.arr[i].equals(value)) {
+    			return i;
+    		}
+    	}
+    	
+    	return -1;
+    }
+    
+    public boolean contains(T value) {
+    	
+    	int index = indexOf(value);
+    	
+    	boolean result = true;
+    	
+    	if(index == -1) {
+    		result = false;
+    	}
+    	
+    	return result;
+    }
+    
+    public void add(int index, T value) {
+        if (index < 0 || index > size) {
+            throw new IndexOutOfBoundsException("Index " + index + ", size " + size);
+        }
+
+        if (size == arr.length) {                         // grow first
+            arr = Arrays.copyOf(arr, arr.length + arr.length / 2);
+        }
+
+        for (int i = size; i > index; i--) {              // shift right, from the back
+            arr[i] = arr[i - 1];
+        }
+
+        arr[index] = value;
+        size++;                                           // size last mein
+    }
+    
+    public boolean isEmpty() {
+    	
+    	if(this.size == 0) {
+    		return true;
+    	}else {
+    		return false;
+    	}
+    }
 } 
